@@ -1,5 +1,7 @@
 # React + Vite Starter Template
 
+test
+
 A modern React starter template powered by Vite, pre-configured with:
 
 - ⚡ Vite for fast development
@@ -139,11 +141,7 @@ Example component:
 
 ```jsx
 export default function Button() {
-  return (
-    <button className="bg-blue-600 text-white px-4 py-2 rounded-lg">
-      Click Me
-    </button>
-  );
+  return <button className="bg-blue-600 text-white px-4 py-2 rounded-lg">Click Me</button>;
 }
 ```
 
