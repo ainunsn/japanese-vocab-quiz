@@ -150,11 +150,20 @@ export default function App() {
               <div style={JP} className="text-7xl">
                 {current.kanji}
               </div>
-              <div style={JP} className="mt-4 text-3xl text-orange-600">
+              <div style={JP} className="mt-4 text-md text-orange-600">
                 {current.reading}
               </div>
               <div className="mt-4 text-xl">{meaningOf(current, lang)}</div>
               <div className="text-sm text-stone-500">{meaningOf(current, lang === 'id' ? 'en' : 'id')}</div>
+              <div>
+                <div style={JP} className="mt-4 text-md text-stone-500">
+                  {current.sentence}
+                </div>
+                <div style={JP} className="mt-4 text-md text-stone-500">
+                  {current.sentenceReading}
+                </div>
+                <div className="mt-4 text-md text-stone-500">{current.sentenceMeaning}</div>
+              </div>
             </div>
             <div className="mt-auto flex gap-3">
               <button onClick={() => setI(i - 1)} disabled={i === 0} className="w-1/3 rounded-xl py-4 font-bold text-orange-700 ring-1 ring-orange-300 hover:bg-orange-100 disabled:opacity-40">
