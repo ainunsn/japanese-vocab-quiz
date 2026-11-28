@@ -1,5 +1,5 @@
 import { useMemo, useState } from 'react';
-import vocab from './data/n3.json';
+import vocab from './data/n1.json';
 import { type Lang, type Question, type Word, ROUND_SIZE, idOf, kanjiWords, loadLearned, makeQuestion, meaningOf, pickRound, points, saveLearned, shuffle } from './lib/study';
 
 const words = vocab as Word[];
@@ -7,7 +7,7 @@ const JP = {
   fontFamily: '"Noto Sans JP","Hiragino Kaku Gothic ProN","Yu Gothic","Meiryo",sans-serif',
   fontWeight: 500,
 };
-const BTN = 'w-full rounded-xl bg-orange-500 py-4 font-bold text-white hover:bg-orange-600 disabled:bg-stone-300';
+const BTN = 'w-full rounded-xl bg-lime-500 py-4 font-bold text-white hover:bg-lime-600 disabled:bg-stone-300';
 
 type Mode = 'home' | 'study' | 'quiz' | 'result';
 interface Result {
@@ -25,7 +25,7 @@ function Options({ title, options, picked, correct, submitted, onPick, jp }: { t
           const wrong = submitted && picked === o && o !== correct;
           const chosen = !submitted && picked === o;
           return (
-            <button key={o} disabled={submitted} onClick={() => onPick(o)} style={jp ? JP : undefined} className={`rounded-xl px-3 py-3 text-base ring-1 transition-colors ${right ? 'bg-green-100 ring-green-500' : wrong ? 'bg-red-100 ring-red-400' : chosen ? 'bg-orange-200 ring-orange-500' : 'bg-white ring-orange-200 enabled:hover:bg-orange-100'}`}>
+            <button key={o} disabled={submitted} onClick={() => onPick(o)} style={jp ? JP : undefined} className={`rounded-xl px-3 py-3 text-base ring-1 transition-colors ${right ? 'bg-green-100 ring-green-500' : wrong ? 'bg-red-100 ring-red-400' : chosen ? 'bg-lime-200 ring-lime-500' : 'bg-white ring-lime-200 enabled:hover:bg-lime-100'}`}>
               {o}
             </button>
           );
@@ -103,14 +103,14 @@ export default function App() {
   const current = round[i];
 
   return (
-    <div className="min-h-screen bg-orange-50 text-stone-900">
+    <div className="min-h-screen bg-lime-50 text-stone-900">
       <div className="mx-auto flex min-h-screen max-w-md flex-col px-5 py-6">
         <header className="mb-6 flex items-center justify-between">
-          <button onClick={() => setMode('home')} className="text-lg font-bold text-orange-600">
-            N3 漢字
+          <button onClick={() => setMode('home')} className="text-lg font-bold text-lime-600">
+            N1 漢字
           </button>
           {mode !== 'quiz' && (
-            <button onClick={() => setLang(lang === 'id' ? 'en' : 'id')} className="rounded-full border border-orange-300 px-3 py-1 text-sm text-orange-700 hover:bg-orange-100">
+            <button onClick={() => setLang(lang === 'id' ? 'en' : 'id')} className="rounded-full border border-lime-300 px-3 py-1 text-sm text-lime-700 hover:bg-lime-100">
               {lang === 'id' ? 'Bahasa Indonesia' : 'English'}
             </button>
           )}
@@ -125,12 +125,12 @@ export default function App() {
               <p className="mt-2 text-stone-600">Study {ROUND_SIZE} kanji, then take a quiz on them. Kanji you get fully right are set aside until you have learned them all.</p>
             </div>
             <div className="grid grid-cols-2 gap-3 text-center">
-              <div className="rounded-xl bg-white p-3 ring-1 ring-orange-200">
-                <div className="text-2xl font-bold text-orange-600">{learnedCount}</div>
+              <div className="rounded-xl bg-white p-3 ring-1 ring-lime-200">
+                <div className="text-2xl font-bold text-lime-600">{learnedCount}</div>
                 <div className="text-xs text-stone-500">Learned</div>
               </div>
-              <div className="rounded-xl bg-white p-3 ring-1 ring-orange-200">
-                <div className="text-2xl font-bold text-orange-600">{total - learnedCount}</div>
+              <div className="rounded-xl bg-white p-3 ring-1 ring-lime-200">
+                <div className="text-2xl font-bold text-lime-600">{total - learnedCount}</div>
                 <div className="text-xs text-stone-500">Still to learn</div>
               </div>
             </div>
@@ -142,22 +142,31 @@ export default function App() {
 
         {mode === 'study' && current && (
           <main className="flex flex-1 flex-col gap-5">
-            {resetNote && i === 0 && <p className="rounded-lg bg-orange-100 p-3 text-center text-sm text-orange-800">You learned every kanji. A new cycle starts now.</p>}
+            {resetNote && i === 0 && <p className="rounded-lg bg-lime-100 p-3 text-center text-sm text-lime-800">You learned every kanji. A new cycle starts now.</p>}
             <div className="text-center text-sm text-stone-500">
               Study {i + 1} / {round.length}
             </div>
-            <div className="rounded-2xl bg-white px-6 py-10 text-center ring-1 ring-orange-200">
+            <div className="rounded-2xl bg-white px-6 py-10 text-center ring-1 ring-lime-200">
               <div style={JP} className="text-7xl">
                 {current.kanji}
               </div>
-              <div style={JP} className="mt-4 text-3xl text-orange-600">
+              <div style={JP} className="mt-4 text-md text-lime-600">
                 {current.reading}
               </div>
               <div className="mt-4 text-xl">{meaningOf(current, lang)}</div>
               <div className="text-sm text-stone-500">{meaningOf(current, lang === 'id' ? 'en' : 'id')}</div>
+              <div>
+                <div style={JP} className="mt-4 text-md text-stone-500">
+                  {current.sentence}
+                </div>
+                <div style={JP} className="mt-4 text-md text-stone-500">
+                  {current.sentenceReading}
+                </div>
+                <div className="mt-4 text-md text-stone-500">{current.sentenceMeaning}</div>
+              </div>
             </div>
             <div className="mt-auto flex gap-3">
-              <button onClick={() => setI(i - 1)} disabled={i === 0} className="w-1/3 rounded-xl py-4 font-bold text-orange-700 ring-1 ring-orange-300 hover:bg-orange-100 disabled:opacity-40">
+              <button onClick={() => setI(i - 1)} disabled={i === 0} className="w-1/3 rounded-xl py-4 font-bold text-lime-700 ring-1 ring-lime-300 hover:bg-lime-100 disabled:opacity-40">
                 Back
               </button>
               {i + 1 < round.length ? (
@@ -190,7 +199,7 @@ export default function App() {
               </span>
               <span>{score} points</span>
             </div>
-            <div className="rounded-2xl bg-white py-8 text-center ring-1 ring-orange-200">
+            <div className="rounded-2xl bg-white py-8 text-center ring-1 ring-lime-200">
               <div style={JP} className="text-7xl">
                 {q.word.kanji}
               </div>
@@ -204,7 +213,7 @@ export default function App() {
                 </button>
               ) : (
                 <div className="space-y-3">
-                  <p className="text-center font-semibold text-orange-700">{results[results.length - 1]?.pts === 1 ? '+1 point. Set aside as learned.' : results[results.length - 1]?.pts === 0.5 ? '+0.5 point. You will see it again later.' : '0 points. You will see it again later.'}</p>
+                  <p className="text-center font-semibold text-lime-700">{results[results.length - 1]?.pts === 1 ? '+1 point. Set aside as learned.' : results[results.length - 1]?.pts === 0.5 ? '+0.5 point. You will see it again later.' : '0 points. You will see it again later.'}</p>
                   <button onClick={next} className={BTN}>
                     {i + 1 >= order.length ? 'See results' : 'Next'}
                   </button>
@@ -217,21 +226,21 @@ export default function App() {
         {mode === 'result' && (
           <main className="flex flex-1 flex-col gap-5">
             <div className="text-center">
-              <div className="text-5xl font-bold text-orange-600">
+              <div className="text-5xl font-bold text-lime-600">
                 {score} / {order.length}
               </div>
               <p className="mt-1 text-stone-600">
                 {learnedCount} of {total} kanji learned
               </p>
             </div>
-            <ul className="divide-y divide-orange-100 rounded-2xl bg-white ring-1 ring-orange-200">
+            <ul className="divide-y divide-lime-100 rounded-2xl bg-white ring-1 ring-lime-200">
               {results.map((r) => (
                 <li key={idOf(r.word)} className="flex items-center gap-3 px-4 py-3">
                   <span style={JP} className="w-14 text-3xl">
                     {r.word.kanji}
                   </span>
                   <span className="flex-1 text-sm">
-                    <span style={JP} className="text-orange-600">
+                    <span style={JP} className="text-lime-600">
                       {r.word.reading}
                     </span>
                     <br />

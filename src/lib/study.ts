@@ -3,6 +3,9 @@ export interface Word {
   reading: string;
   meaning: string;
   indonesian: string;
+  sentence?: string;
+  sentenceReading?: string;
+  sentenceMeaning?: string;
 }
 export type Lang = 'en' | 'id';
 export interface Question {

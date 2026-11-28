@@ -1,12 +1,12 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" role="img" aria-label="N3 Kanji" xmlns:c2pa="http://c2pa.org/manifest">
-  <rect width="512" height="512" rx="112" fill="#F97316"/>
+  <rect width="512" height="512" rx="112" fill="#7CCF00"/>
   <!-- back card -->
-  <rect x="136" y="96" width="240" height="304" rx="36" fill="#FDBA74" transform="rotate(-9 256 256)"/>
+  <rect x="136" y="96" width="240" height="304" rx="36" fill="#bbfd74" transform="rotate(-9 256 256)"/>
   <!-- front card -->
   <g transform="rotate(5 256 256)">
     <rect x="136" y="104" width="240" height="304" rx="36" fill="#FFFFFF"/>
     <!-- 木 drawn with strokes, so no font is needed -->
-    <g fill="none" stroke="#EA580C" stroke-width="22" stroke-linecap="round" stroke-linejoin="round">
+    <g fill="none" stroke="#7CCF00" stroke-width="22" stroke-linecap="round" stroke-linejoin="round">
       <path d="M186 232 H326"/>
       <path d="M256 170 V352"/>
       <path d="M256 258 C246 292 224 318 190 338"/>

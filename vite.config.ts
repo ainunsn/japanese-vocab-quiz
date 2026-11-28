@@ -9,8 +9,8 @@ export default defineConfig({
     VitePWA({
       registerType: 'autoUpdate',
       manifest: {
-        name: 'N3 漢字',
-        short_name: 'N3 漢字',
+        name: 'N1 漢字',
+        short_name: 'N1 漢字',
         theme_color: '#F97316',
         icons: [
           { src: '/icon-192.png', sizes: '192x192', type: 'image/png' },
