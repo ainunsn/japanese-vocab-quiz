@@ -162,9 +162,14 @@ export default function App() {
           <Options title="Meaning" options={q.meanings} picked={pickM} correct={q.correctMeaning} submitted={submitted} onPick={setPickM} />
           <div className="mt-auto">
             {!submitted ? (
-              <button onClick={submit} disabled={!pickR || !pickM} className={BTN}>
-                {pickR && pickM ? 'Check answer' : 'Pick a reading and a meaning'}
-              </button>
+              <div className="flex justify-between gap-4">
+                <button onClick={next} className="w-full rounded-xl bg-red-500 py-4 font-bold text-white hover:bg-red-600 disabled:bg-stone-300">
+                  Next
+                </button>
+                <button onClick={submit} disabled={!pickR || !pickM} className={BTN}>
+                  {pickR && pickM ? 'Check answer' : 'Answer'}
+                </button>
+              </div>
             ) : (
               <div className="space-y-3">
                 <p className="text-center font-semibold text-orange-700">{last?.pts === 1 ? '+1 point. Saved as remembered.' : last?.pts === 0.5 ? '+0.5 point. Not remembered yet.' : '0 points. Not remembered yet.'}</p>
