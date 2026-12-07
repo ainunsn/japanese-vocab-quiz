@@ -1,6 +1,6 @@
 import { useMemo, useState } from 'react';
 import vocab from '../data/n3.json';
-import { type Lang, type Question, type Word, QUIZ_SIZE, idOf, kanjiWords, loadRemembered, makeQuestion, meaningOf, pickQuiz, points, saveRemembered } from '../lib/quiz';
+import { type Lang, type Question, type Word, idOf, kanjiWords, loadRemembered, makeQuestion, meaningOf, pickQuiz, points, saveRemembered } from '../lib/quiz';
 import Layout from '../components/Layout';
 
 const words = vocab as Word[];
@@ -37,7 +37,7 @@ function Options({ title, options, picked, correct, submitted, onPick, jp }: { t
 }
 
 export default function App() {
-  const [lang, setLang] = useState<Lang>('id');
+  const [lang, __setLang] = useState<Lang>('id');
   const [remembered, setRemembered] = useState<string[]>(loadRemembered);
   const [includeAll, setIncludeAll] = useState(false);
   const [mode, setMode] = useState<Mode>('home');

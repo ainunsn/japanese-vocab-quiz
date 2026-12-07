@@ -39,7 +39,7 @@ function Options({ title, options, picked, correct, submitted, onPick, jp }: { t
 }
 
 export default function App() {
-  const [lang, setLang] = useState<Lang>('id');
+  const [lang, __setLang] = useState<Lang>('id');
   const [learned, setLearned] = useState<string[]>(loadLearned);
   const [mode, setMode] = useState<Mode>('home');
   const [round, setRound] = useState<Word[]>([]);
